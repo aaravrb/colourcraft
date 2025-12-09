@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colour Craft - Premium Art Supplies & Classes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #ff6b35 0%, #f7931e 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(255, 107, 53, 0.85), rgba(247, 147, 30, 0.85)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f0f0f0" width="1200" height="600"/><path fill="%23e0e0e0" d="M0 300L100 250L200 350L300 280L400 320L500 270L600 310L700 260L800 330L900 290L1000 340L1100 300L1200 320V600H0Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 8rem 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: white;
+            color: #ff6b35;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #ff6b35;
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #ffd93d 0%, #ff6b35 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-info h3 {
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .product-info p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            color: #ff6b35;
+            font-weight: bold;
+        }
+
+        /* Classes Section */
+        .classes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .class-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #ff6b35;
+        }
+
+        .class-card h3 {
+            color: #ff6b35;
+            margin-bottom: 1rem;
+        }
+
+        .class-details {
+            margin: 1rem 0;
+            color: #666;
+        }
+
+        /* About Section */
+        .about {
+            background: #f8f9fa;
+        }
+
+        .about-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Contact Section */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .contact-card {
+            padding: 2rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .contact-card h3 {
+            color: #ff6b35;
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #ff6b35;
+                flex-direction: column;
+                padding: 1rem;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">🎨 Colour Craft</div>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#classes">Classes</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Welcome to Colour Craft</h1>
+        <p>Your One-Stop Shop for Premium Art Supplies & Professional Art Classes</p>
+        <a href="#products" class="btn">Shop Now</a>
+    </section>
+
+    <!-- Products Section -->
+    <section class="container" id="products">
+        <h2 class="section-title">Our Products</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-image">🖌️</div>
+                <div class="product-info">
+                    <h3>Professional Paint Brushes</h3>
+                    <p>High-quality synthetic and natural hair brushes for all techniques</p>
+                    <div class="price">₹499 onwards</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🎨</div>
+                <div class="product-info">
+                    <h3>Acrylic Paint Sets</h3>
+                    <p>Vibrant, lightfast colors perfect for canvas and mixed media</p>
+                    <div class="price">₹899 onwards</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">📐</div>
+                <div class="product-info">
+                    <h3>Canvas & Surfaces</h3>
+                    <p>Premium stretched canvases and art boards in various sizes</p>
+                    <div class="price">₹299 onwards</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">✏️</div>
+                <div class="product-info">
+                    <h3>Drawing Materials</h3>
+                    <p>Pencils, charcoal, pastels, and sketchbooks for every artist</p>
+                    <div class="price">₹199 onwards</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">💧</div>
+                <div class="product-info">
+                    <h3>Watercolor Supplies</h3>
+                    <p>Professional watercolor paints, papers, and accessories</p>
+                    <div class="price">₹799 onwards</div>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-image">🖼️</div>
+                <div class="product-info">
+                    <h3>Easels & Storage</h3>
+                    <p>Sturdy easels and organizers for your art studio</p>
+                    <div class="price">₹1,499 onwards</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Classes Section -->
+    <section class="container" id="classes" style="background: #f8f9fa; margin: 0; max-width: 100%; padding: 4rem 2rem;">
+        <h2 class="section-title">Art Classes</h2>
+        <div class="classes-grid" style="max-width: 1200px; margin: 0 auto;">
+            <div class="class-card">
+                <h3>Beginner Drawing</h3>
+                <p>Learn the fundamentals of drawing including perspective, shading, and composition</p>
+                <div class="class-details">
+                    <p><strong>Duration:</strong> 8 weeks</p>
+                    <p><strong>Schedule:</strong> Weekends</p>
+                    <p><strong>Fee:</strong> ₹4,999</p>
+                </div>
+            </div>
+            <div class="class-card">
+                <h3>Acrylic Painting</h3>
+                <p>Master acrylic painting techniques from basic strokes to advanced compositions</p>
+                <div class="class-details">
+                    <p><strong>Duration:</strong> 10 weeks</p>
+                    <p><strong>Schedule:</strong> Weekdays/Weekends</p>
+                    <p><strong>Fee:</strong> ₹6,999</p>
+                </div>
+            </div>
+            <div class="class-card">
+                <h3>Watercolor Workshop</h3>
+                <p>Explore the beautiful medium of watercolor with expert guidance</p>
+                <div class="class-details">
+                    <p><strong>Duration:</strong> 6 weeks</p>
+                    <p><strong>Schedule:</strong> Weekends</p>
+                    <p><strong>Fee:</strong> ₹5,499</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="container about" id="about" style="max-width: 100%; background: white;">
+        <div style="max-width: 1200px; margin: 0 auto; padding: 4rem 2rem;">
+            <h2 class="section-title">About Colour Craft</h2>
+            <div class="about-content">
+                <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
+                    Colour Craft is your trusted partner in creative expression. We've been serving artists across India 
+                    for over 5 years, providing high-quality art supplies and professional instruction.
+                </p>
+                <p style="font-size: 1.1rem;">
+                    Whether you're a beginner picking up a brush for the first time or an experienced artist looking 
+                    for premium materials, we have everything you need to bring your artistic vision to life.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="container" id="contact">
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="contact-info">
+            <div class="contact-card">
+                <h3>📍 Visit Us</h3>
+                <p>123 Art Street<br>Mumbai, Maharashtra<br>India - 400001</p>
+            </div>
+            <div class="contact-card">
+                <h3>📞 Call Us</h3>
+                <p>+91 98765 43210<br>Mon-Sat: 10AM - 7PM</p>
+            </div>
+            <div class="contact-card">
+                <h3>✉️ Email Us</h3>
+                <p>Email coming soon!<br>We reply within 24 hours</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 Art Haven. All rights reserved. | Made with ❤️ for artists</p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                    // Close mobile menu if open
+                    document.getElementById('navLinks').classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
